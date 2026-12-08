@@ -1,0 +1,23 @@
+{
+  "brep_mic_interference_mm3": 0.0,
+  "mesh_mic_interference_mm3": 6e-06,
+  "interference_free": true,
+  "tower_top_z_mm": 47.62,
+  "pocket_depth_center_mm": 30.01,
+  "pocket_depth_front_mm": 27.78,
+  "pocket_depth_back_clip_mm": 35.08,
+  "mic_stickout_center_mm": 28.99,
+  "mic_stickout_front_mm": 31.22,
+  "min_wall_weight_cone_to_pocket_mm": 2.46,
+  "clearances_mm": {
+    "left_side_minus_X_slim": 0.2,
+    "right_side_plus_X_slim": 0.2,
+    "front_face_minus_Yloc": 0.2,
+    "back_face_plus_Yloc_slim": 0.2,
+    "back_face_plus_Yloc_clip": 0.3,
+    "clip_bottom_axial_step": 0.4,
+    "slim_bottom_tip_contact": 0.0,
+    "side_button_plus_X_in_cutout": "open (cutout width 6.5 mm vs 4.0 mm button)",
+    "usbc_port_minus_X": "open (above rim + 7.0 mm side relief)"
+  }
+}

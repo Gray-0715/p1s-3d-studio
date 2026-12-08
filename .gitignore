@@ -1,0 +1,43 @@
+# Environment & Secrets
+.env
+*.env
+!.env.example
+*.key
+*.pem
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+
+# Archives & Build / Temp
+*.zip
+build/
+dist/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+
+# Local Printer & Slicer Runtime Cache
+printer_cache.json
+**/printer_cache.json
+result.json
