@@ -1,14 +1,30 @@
 # P1S 3D Studio
 
-An end-to-end autonomous 3D CAD design, visual validation, headless slicing, and LAN/AMS printing studio built for the **Bambu Lab P1S Combo** (0.4 mm nozzle + 4-color AMS).
+**Talk to your AI agent in plain English and go from a text idea (or logo/STL) to a real, ready-to-print 3D object on your Bambu Lab P1S.**
+
+## What This Project Does (In Simple Words)
+
+Instead of opening complex CAD software or clicking through slicer menus yourself, this repo gives your AI coding agent everything it needs to act as your 3D design & printing assistant:
+
+1. **Describe what you want in plain text** (for example: *"Make me a desk dock for my wireless mic"* or *"Turn this logo into a 2-color keychain"*).
+2. **The AI writes real 3D CAD code** (or converts your image/SVG) to build a watertight, printable 3D model.
+3. **It checks its own work visually**: it validates that the model fits your printer, isn't broken, and renders a 4-angle preview image so both you and the AI can *see* the design before printing.
+4. **It slices and prints when you say go**: once you approve the preview, it slices the file for your **Bambu Lab P1S (0.4 mm nozzle + 4-color AMS)** and sends it straight to your printer over Wi-Fi.
+
+### What It Can & Can't Do
+- **Can do**: Design functional brackets, stands, nameplates, seals, and organizers from text; convert logos/photos into multi-color 3D plaques or keychains; inspect, measure, and remix existing `.stl` files (like cleaning up a draft seal); render 4-angle previews; slice headlessly; and check live printer/AMS spool colors.
+- **Can't do**: An AI can't "see" raw `.stl` triangle numbers directly on its own—that's why this studio automatically converts and renders `.stl` / `.3mf` files into 4-angle PNG previews and geometry checks first, so the AI can visually inspect them before you ever print.
+- **Safety first**: It will never heat up or start your physical printer until you explicitly say `"print it"`.
+
+---
 
 ## Key Features
 
-- **Parametric CAD & Logo-to-3D Pipeline**: Generate watertight, print-ready `.stl`, `.step`, and multi-color `.3mf` models using `build123d`, `manifold3d`, `shapely`, and `trimesh`.
-- **Image & SVG Conversion (`image_to_3d.py`)**: Convert logos, icons, and photos into raised multi-color plaques, flush face-down inlays, cutouts, reliefs, or lithophanes.
-- **Automated Geometry Validation & 4-Angle Previews (`validate_and_preview.py`)**: Verifies watertightness, manifold integrity, `Z = 0` bed seating, and P1S build volume (`256 × 256 × 250 mm`) while rendering 4-angle contact sheets via Blender 5.3 headless (with `matplotlib` fallback).
-- **Headless Bambu Studio Slicing (`slice_p1s.py`)**: Resolves BBL JSON profile inheritance chains and slices `.stl` / `.3mf` files into `*_p1s.gcode.3mf` with exact time, filament weight, and layer estimates.
-- **LAN Printer & 4-Color AMS Control (`p1s_printer.py`)**: Auto-discovers the P1S via SSDP, inspects live telemetry and loaded AMS spools over TLS MQTT (`8883`), and uploads/starts prints via FTPS (`990`) or hands off to Bambu Studio.
+- **Text-to-CAD (`build123d` & Blender 5.3)**: Parametric Python scripts in `p1s-3d-studio/scripts/` for exact dimensions, clearances, and easy tweaks.
+- **Logo / Image-to-3D (`image_to_3d.py`)**: Turns PNG/JPG/SVG files into raised multi-color logos, flush face-down inlays, cutouts, reliefs, or lithophanes.
+- **4-Angle Visual Check (`validate_and_preview.py`)**: Checks watertightness, manifold integrity, `Z = 0` bed seating, and P1S build volume (`256 × 256 × 250 mm`), then renders a 4-angle studio preview.
+- **Headless P1S Slicing (`slice_p1s.py`)**: Uses Bambu Studio CLI + resolved P1S profiles to output `*_p1s.gcode.3mf` with exact print time, filament grams, and layer counts.
+- **Live Printer & 4-Color AMS Control (`p1s_printer.py`)**: Auto-discovers your P1S on LAN via SSDP, reads loaded AMS filament colors over TLS MQTT (`8883`), and uploads prints via FTPS (`990`).
 
 ## Tech Stack
 
@@ -31,7 +47,7 @@ An end-to-end autonomous 3D CAD design, visual validation, headless slicing, and
    ```
    Edit `.env` with your local printer IP, serial number, LAN access code (or leave blank to auto-discover via SSDP + `BambuStudio.conf`), and tool paths if non-default.
 
-3. **Run the studio CLI tools**:
+3. **Run the studio CLI tools (or let your AI agent run them via `AGENTS.md` / `GEMINI.md`)**:
    ```powershell
    # Convert a logo/image to a 2-color flush 3D model
    p1s-3d-studio\.venv\Scripts\python.exe p1s-3d-studio\tools\image_to_3d.py p1s-3d-studio\inputs\logo.png --mode flush --width 80 --colors 2
@@ -46,12 +62,10 @@ An end-to-end autonomous 3D CAD design, visual validation, headless slicing, and
    p1s-3d-studio\.venv\Scripts\python.exe p1s-3d-studio\tools\p1s_printer.py status
    ```
 
-## Screenshots
+## Example Previews
 
-_Placeholder: Add 4-angle preview renders and physical print photos here (e.g., from `p1s-3d-studio/previews/`)._
-
-| Model | Preview |
+| Model | 4-Angle Studio Preview |
 | --- | --- |
-| Parametric Desk Dock | `![Desk Dock Preview](p1s-3d-studio/previews/ulanzi_wm10_dock_single_preview.png)` |
-| Student Desk Nameplate | `![Nameplate Preview](p1s-3d-studio/previews/student_desk_nameplate_assembled_preview.png)` |
-| Company Wax Seal | `![Wax Seal Preview](p1s-3d-studio/previews/company_seal_25mm_final_preview.png)` |
+| Parametric Desk Dock | ![Desk Dock Preview](p1s-3d-studio/previews/ulanzi_wm10_dock_single_preview.png) |
+| Student Desk Nameplate | ![Nameplate Preview](p1s-3d-studio/previews/student_desk_nameplate_assembled_preview.png) |
+| Company Wax Seal | ![Wax Seal Preview](p1s-3d-studio/previews/company_seal_25mm_final_preview.png) |
