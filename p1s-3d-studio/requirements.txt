@@ -1,0 +1,18 @@
+# Bambu Lab P1S 3D Studio Python Stack
+# Install into p1s-3d-studio\.venv
+build123d
+manifold3d
+trimesh
+shapely
+svgpathtools
+rtree
+fonttools
+Pillow
+matplotlib
+numpy
+networkx
+lxml
+vtracer
+opencv-python-headless
+scikit-image
+paho-mqtt

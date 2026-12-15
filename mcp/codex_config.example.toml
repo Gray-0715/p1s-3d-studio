@@ -1,0 +1,4 @@
+# Add this block to ~/.codex/config.toml to enable Blender MCP in OpenAI Codex
+[mcp_servers.blender]
+command = "uvx"
+args = ["mcp-for-blender"]
